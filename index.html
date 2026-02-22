@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSL Guardian | Protect the Great Salt Lake</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, .font-serif { font-family: 'Playfair Display', serif; }
+        .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .nav-link.active { color: #0D9488; border-bottom: 2px solid #0D9488; }
+        .transition-all { transition: all 0.3s ease; }
+        .cart-count { background: #0D9488; color: white; border-radius: 50%; width: 1.2rem; height: 1.2rem; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; position: absolute; top: -5px; right: -5px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center">
+                    <span class="text-white text-xs font-bold">GSL</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-slate-800">GUARDIAN</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-widest text-slate-500">
+                <button onclick="showTab('home')" class="nav-link active py-2 transition-all">Home</button>
+                <button onclick="showTab('action')" class="nav-link py-2 transition-all">Action</button>
+                <button onclick="showTab('about')" class="nav-link py-2 transition-all">About</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-6 py-12">
+
+        <!-- HOME TAB -->
+        <section id="home" class="tab-content active space-y-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="text-teal-600 font-bold tracking-widest uppercase text-xs">A Lake in Crisis</span>
+                    <h1 class="text-6xl leading-tight">The Water is <br><span class="text-teal-600">Disappearing.</span></h1>
+                    <p class="text-slate-600 text-lg leading-relaxed">The Great Salt Lake has hit record lows. Toxic dust and ecosystem collapse are no longer "future threats"—they are happening now. Join us to restore the flow.</p>
+                    <div class="flex space-x-4">
+                        <button onclick="showTab('action')" class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-4 rounded-lg font-bold transition-all shadow-lg shadow-teal-600/20">ACT NOW</button>
+                        <button onclick="showTab('about')" class="border border-slate-300 px-8 py-4 rounded-lg font-bold hover:bg-slate-100 transition-all">Learn More</button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1502209524164-aced93f5552a?auto=format&fit=crop&q=80&w=1000" class="rounded-2xl shadow-2xl" alt="Great Salt Lake Landscape">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl border border-slate-100">
+                        <p class="text-sm text-slate-500 font-bold uppercase tracking-tighter">Current Elevation</p>
+                        <p class="text-4xl font-serif text-teal-600">4,192 <span class="text-xl">ft</span></p>
+                        <p class="text-xs text-red-500 mt-1 font-bold">▼ 19ft below healthy minimum</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-12 shadow-sm border border-slate-100 grid md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <h3 class="text-4xl font-serif mb-2">2.5M</h3>
+                    <p class="text-slate-500 font-medium">Birds dependent on the lake</p>
+                </div>
+                <div class="border-x border-slate-100">
+                    <h3 class="text-4xl font-serif mb-2">$1.3B</h3>
+                    <p class="text-slate-500 font-medium">Annual economic contribution</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl font-serif mb-2">100%</h3>
+                    <p class="text-slate-500 font-medium">Of us are affected by toxic dust</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTION TAB (Donation / Petition) -->
+        <section id="action" class="tab-content space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <h2 class="text-4xl">Take Immediate Action</h2>
+                <p class="text-slate-600">Every signature and every dollar goes directly toward lobbying for water-rights reform and habitat restoration.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Petition -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-6">
+                    <h3 class="text-2xl font-bold">Secure Water for GSL</h3>
+                    <p class="text-slate-600 text-sm">We are demanding the Utah State Legislature allocate 1 million acre-feet of water to the lake annually.</p>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-bold uppercase">
+                            <span>Signatures</span>
+                            <span id="signature-count">Loading...</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div id="signature-progress" class="bg-teal-500 h-full w-[0%] transition-all duration-1000"></div>
+                        </div>
+                    </div>
+                    <form id="petition-form" class="space-y-4">
+                        <input type="text" id="signer-name" placeholder="Full Name" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500">
+                        <input type="email" id="signer-email" placeholder="Email Address" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500">
+                        <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded-lg font-bold hover:bg-teal-700 transition-all">Sign Petition</button>
+                    </form>
+                </div>
+
+                <!-- Donation -->
+                <div class="bg-teal-900 text-white p-8 rounded-2xl shadow-xl space-y-6">
+                    <h3 class="text-2xl font-bold">Fuel the Fight</h3>
+                    <p class="text-teal-100 text-sm">Your donations fund our legal team and scientific research on the lake's health.</p>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button class="bg-white/10 hover:bg-white/20 py-3 rounded-lg font-bold transition-all border border-white/20">$25</button>
+                        <button class="bg-white/10 hover:bg-white/20 py-3 rounded-lg font-bold transition-all border border-white/20">$50</button>
+                        <button class="bg-teal-500 py-3 rounded-lg font-bold transition-all shadow-lg">$100</button>
+                    </div>
+                    <button onclick="showTab('merch')" class="w-full bg-white text-teal-900 py-4 rounded-lg font-bold hover:bg-slate-100 transition-all">Donate with PayPal</button>
+                    <p class="text-[10px] text-teal-300 uppercase text-center font-bold tracking-widest">Select a donation gift on the next page</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MERCH TAB -->
+        <section id="merch" class="tab-content">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl mb-2">Donation Gifts</h2>
+                    <p class="text-slate-600">Choose a gift as a thank you for your support. 100% of profits go to the lake.</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="showCart()" class="bg-white border border-slate-200 px-4 py-2 rounded-lg flex items-center relative hover:bg-slate-50 transition-all">
+                        <span class="mr-2">🎁</span>
+                        <span id="gift-count" class="font-bold">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Item 1 -->
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-xl bg-slate-200 aspect-[4/5] mb-4">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&q=80&w=500" class="object-cover w-full h-full group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute top-3 left-3 bg-teal-500 text-white text-[10px] font-bold px-2 py-1 rounded">GIFT</div>
+                    </div>
+                    <h4 class="font-bold">"Save the Blue" Heavy Tee</h4>
+                    <p class="text-slate-500 text-sm mb-3">$32.00 Donation</p>
+                    <button onclick="addToCart(1, 'Save the Blue Tee', 32)" class="w-full bg-slate-900 text-white py-2 rounded-lg text-sm font-bold hover:bg-slate-800 transition-all">Select Gift</button>
+                </div>
+                <!-- Item 2 -->
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-xl bg-slate-200 aspect-[4/5] mb-4">
+                        <img src="https://images.unsplash.com/photo-1534215754734-18e55d13e346?auto=format&fit=crop&q=80&w=500" class="object-cover w-full h-full group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute top-3 left-3 bg-teal-500 text-white text-[10px] font-bold px-2 py-1 rounded">GIFT</div>
+                    </div>
+                    <h4 class="font-bold">Embroidered Snapback</h4>
+                    <p class="text-slate-500 text-sm mb-3">$28.00 Donation</p>
+                    <button onclick="addToCart(2, 'Embroidered Snapback', 28)" class="w-full bg-slate-900 text-white py-2 rounded-lg text-sm font-bold hover:bg-slate-800 transition-all">Select Gift</button>
+                </div>
+                <!-- Item 3 -->
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-xl bg-slate-200 aspect-[4/5] mb-4">
+                        <img src="https://images.unsplash.com/photo-1524169358666-79f22534bc6e?auto=format&fit=crop&q=80&w=500" class="object-cover w-full h-full group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute top-3 left-3 bg-teal-500 text-white text-[10px] font-bold px-2 py-1 rounded">GIFT</div>
+                    </div>
+                    <h4 class="font-bold">Lakebed Topography Print</h4>
+                    <p class="text-slate-500 text-sm mb-3">$45.00 Donation</p>
+                    <button onclick="addToCart(3, 'Topography Print', 45)" class="w-full bg-slate-900 text-white py-2 rounded-lg text-sm font-bold hover:bg-slate-800 transition-all">Select Gift</button>
+                </div>
+                <!-- Item 4 -->
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-xl bg-slate-200 aspect-[4/5] mb-4">
+                        <img src="https://images.unsplash.com/photo-1523362628744-0c14ac2d0bc5?auto=format&fit=crop&q=80&w=500" class="object-cover w-full h-full group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute top-3 left-3 bg-teal-500 text-white text-[10px] font-bold px-2 py-1 rounded">GIFT</div>
+                    </div>
+                    <h4 class="font-bold">Guardian Flask (32oz)</h4>
+                    <p class="text-slate-500 text-sm mb-3">$22.00 Donation</p>
+                    <button onclick="addToCart(4, 'Guardian Flask', 22)" class="w-full bg-slate-900 text-white py-2 rounded-lg text-sm font-bold hover:bg-slate-800 transition-all">Select Gift</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CART/CHECKOUT TAB -->
+        <section id="checkout" class="tab-content">
+            <div class="max-w-2xl mx-auto space-y-12">
+                <div class="text-center space-y-4">
+                    <h2 class="text-4xl font-serif">Confirm Your Support</h2>
+                    <p class="text-slate-600">Enter your details below to receive your thank-you gifts.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-8">
+                    <div id="cart-items" class="space-y-4 divide-y divide-slate-100">
+                        <!-- Cart items injected here -->
+                    </div>
+
+                    <div class="flex justify-between font-bold text-xl pt-4 border-t border-slate-200">
+                        <span>Total Donation</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+
+                    <form id="checkout-form" class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" id="ship-name" placeholder="Full Name" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500">
+                            <input type="email" id="ship-email" placeholder="Email Address" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500">
+                        </div>
+                        <input type="text" id="ship-address" placeholder="Street Address" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500">
+                        <div class="grid grid-cols-3 gap-4">
+                            <input type="text" id="ship-city" placeholder="City" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500">
+                            <input type="text" id="ship-state" placeholder="State" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500">
+                            <input type="text" id="ship-zip" placeholder="Zip Code" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500">
+                        </div>
+                        <button type="submit" class="w-full bg-teal-600 text-white py-4 rounded-lg font-bold hover:bg-teal-700 transition-all text-lg shadow-lg">Submit Donation & Claim Gifts</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT TAB -->
+        <section id="about" class="tab-content">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="space-y-8">
+                    <h2 class="text-5xl leading-tight">We are the voice of the lake.</h2>
+                    <p class="text-slate-600 text-lg">GSL Guardian was founded by a coalition of scientists, residents, and activists who refuse to watch our ecosystem dry up. We use data, design, and direct action to ensure the Great Salt Lake remains a vital part of Utah for generations.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-teal-100 rounded-lg flex-shrink-0 flex items-center justify-center text-teal-600 font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold">Education</h4>
+                                <p class="text-sm text-slate-500">Combating misinformation about water usage and conservation.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-teal-100 rounded-lg flex-shrink-0 flex items-center justify-center text-teal-600 font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold">Restoration</h4>
+                                <p class="text-sm text-slate-500">Securing physical water rights to allow direct inflow into the basin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 rounded-3xl p-12 text-white flex flex-col justify-center space-y-6">
+                    <blockquote class="text-2xl font-serif italic text-teal-300">"The cost of inaction is a toxic wasteland. The time to save the lake is today."</blockquote>
+                    <p class="font-bold">— Dr. Sarah Jenkins, Lead Hydrologist</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-slate-400 text-xs font-bold uppercase tracking-widest">
+            <p>&copy; 2026 GSL Guardian Project</p>
+            <div class="flex space-x-8 mt-4 md:mt-0">
+                <a href="#" class="hover:text-teal-600 transition-all">Privacy</a>
+                <a href="#" class="hover:text-teal-600 transition-all">Terms</a>
+                <a href="#" class="hover:text-teal-600 transition-all">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Show target tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.innerText.toLowerCase().includes(tabId.toLowerCase()) || 
+                    (tabId === 'merch' && link.innerText.toLowerCase().includes('store')) ||
+                    (tabId === 'action' && link.innerText.toLowerCase().includes('action'))) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- BACKEND INTEGRATION ---
+        const API_URL = "http://localhost:4000/api";
+        const GOAL = 50000;
+        let cart = [];
+
+        function addToCart(id, name, price) {
+            cart.push({ id, name, price });
+            document.getElementById('gift-count').innerText = cart.length;
+            alert(`${name} added to your donation gifts!`);
+        }
+
+        function showCart() {
+            if (cart.length === 0) {
+                alert("Your gift selection is empty. Please select a gift first!");
+                return;
+            }
+            showTab('checkout');
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            
+            container.innerHTML = cart.map(item => `
+                <div class="flex justify-between py-3">
+                    <span class="font-medium text-slate-700">${item.name}</span>
+                    <span class="text-slate-500">$${item.price.toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalEl.innerText = `$${total.toFixed(2)}`;
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                full_name: document.getElementById('ship-name').value,
+                email: document.getElementById('ship-email').value,
+                address: document.getElementById('ship-address').value,
+                city: document.getElementById('ship-city').value,
+                state: document.getElementById('ship-state').value,
+                zip: document.getElementById('ship-zip').value,
+                items: cart
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/donations`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    alert('Donation successful! Your gifts are being prepared for shipping.');
+                    cart = [];
+                    document.getElementById('gift-count').innerText = "0";
+                    showTab('home');
+                } else {
+                    alert('Error processing donation.');
+                }
+            } catch (err) {
+                console.error("Checkout error:", err);
+            }
+        });
+
+        async function updateSignatureUI() {
+            try {
+                const response = await fetch(`${API_URL}/signatures/count`);
+                const data = await response.json();
+                const count = data.count;
+                
+                document.getElementById('signature-count').innerText = `${count.toLocaleString()} / ${GOAL.toLocaleString()}`;
+                const percent = Math.min((count / GOAL) * 100, 100);
+                document.getElementById('signature-progress').style.width = `${percent}%`;
+            } catch (err) {
+                console.error("Failed to load signatures:", err);
+            }
+        }
+
+        document.getElementById('petition-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signer-name').value;
+            const email = document.getElementById('signer-email').value;
+
+            try {
+                const response = await fetch(`${API_URL}/signatures`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ full_name: name, email: email })
+                });
+                
+                if (response.ok) {
+                    alert('Thank you for signing the petition!');
+                    document.getElementById('petition-form').reset();
+                    updateSignatureUI();
+                } else {
+                    alert('There was an error saving your signature.');
+                }
+            } catch (err) {
+                console.error("Submission error:", err);
+            }
+        });
+
+        // Initial load
+        updateSignatureUI();
+    </script>
+</body>
+</html>
